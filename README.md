@@ -1,31 +1,31 @@
-# Guess the Author (Угадай автора)
+# Угадай автора
 
-A quote quiz game built with plain HTML, CSS and vanilla JavaScript. The player sees a famous quote and must pick the right author out of four options. The site also has a quote browser with search. Quotes are loaded from a public API.
+Игра-викторина с цитатами на чистом HTML, CSS и JavaScript. Игроку показывают известную цитату, а он выбирает её автора из четырёх вариантов. Есть также режим просмотра цитат с поиском. Цитаты загружаются из публичного API.
 
-> The user interface is in Russian. The quotes are in English.
+> Интерфейс сайта на русском языке, сами цитаты на английском.
 
-## Features
+## Возможности
 
-- **Quiz game**: 10 rounds, 4 answer options per question, one quote per author in a game.
-- **Instant feedback**: a correct answer is highlighted green; a wrong answer is red and the real author is shown.
-- **Score and streak**: the current score and the series of correct answers are shown during the game.
-- **Progress bar**: shows how far the player is in the game.
-- **Keyboard support**: keys `1`–`4` choose an answer.
-- **Result screen**: a rating text depending on the score (90%+ "Знаток цитат!", 60%+ "Хороший результат", otherwise "Есть куда расти").
-- **Best score**: saved in `localStorage` (key `guess-author-best`).
-- **Quote browser**: view all loaded quotes, search by quote text or author name, load more with the "Показать ещё" button (20 quotes at a time).
-- **Loading and error states**: the Play button is disabled until the quotes are loaded; if the API fails, the game uses built-in quotes and shows the reason in red.
-- **Responsive design**: answer options become one column on screens narrower than 560px.
+- **Викторина**: 10 раундов, 4 варианта ответа, в одной игре у каждого автора не больше одного вопроса.
+- **Мгновенная проверка**: верный ответ подсвечивается зелёным, неверный красным, при ошибке показывается настоящий автор.
+- **Очки и серия**: во время игры отображаются текущий счёт и серия правильных ответов подряд.
+- **Полоса прогресса**: показывает, сколько вопросов пройдено.
+- **Управление с клавиатуры**: клавиши `1`–`4` выбирают вариант ответа.
+- **Экран результата**: оценка зависит от счёта (90% и выше — «Знаток цитат!», 60% и выше — «Хороший результат», иначе — «Есть куда расти»).
+- **Рекорд**: лучший результат хранится в `localStorage` (ключ `guess-author-best`).
+- **Просмотр цитат**: список всех загруженных цитат, поиск по тексту или имени автора, кнопка «Показать ещё» (по 20 цитат за раз).
+- **Состояния загрузки и ошибки**: кнопки неактивны, пока цитаты не загрузились; если API недоступен, игра использует встроенные цитаты и показывает причину красным цветом.
+- **Адаптивность**: на экранах уже 560px варианты ответа выстраиваются в один столбец.
 
-## API used
+## Используемое API
 
-[DummyJSON Quotes](https://dummyjson.com/docs/quotes) — free, no API key required.
+[DummyJSON Quotes](https://dummyjson.com/docs/quotes) — бесплатное API, ключ не нужен.
 
 ```
 GET https://dummyjson.com/quotes?limit=0
 ```
 
-`limit=0` returns all quotes (about 1400) in a single request. Response format:
+Параметр `limit=0` возвращает все цитаты (около 1400) одним запросом. Формат ответа:
 
 ```json
 {
@@ -36,94 +36,94 @@ GET https://dummyjson.com/quotes?limit=0
 }
 ```
 
-How the API is used:
+Как используется API:
 
-1. One request is sent when the page loads, with a 15 second timeout (`AbortController`).
-2. Quotes longer than 150 characters are filtered out.
-3. If the request fails, times out, or there are fewer than 10 distinct authors, the game switches to 13 built-in quotes (the `FALLBACK` array) so it still works offline.
+1. При загрузке страницы отправляется один запрос с тайм-аутом 15 секунд (`AbortController`).
+2. Цитаты длиннее 150 символов отбрасываются.
+3. Если запрос не удался, истёк тайм-аут или уникальных авторов меньше 10, игра переключается на 13 встроенных цитат (массив `FALLBACK`) и продолжает работать даже без интернета.
 
-## Technologies
+## Технологии
 
 - HTML5
-- CSS3 (custom properties, flexbox, grid, media queries)
+- CSS3 (переменные, flexbox, grid, media queries)
 - JavaScript (ES6+, `fetch`, `async/await`, `localStorage`)
-- Google Fonts: Playfair Display and Inter
+- Шрифты Google Fonts: Playfair Display и Inter
 
-No frameworks, no libraries, no build step, no API keys.
+Без фреймворков, библиотек, сборки и API-ключей.
 
-## Installation and launch
+## Установка и запуск
 
-You need any modern browser and one of the options below. Do not open `index.html` by double-clicking: loading data from the API works best from a local server.
+Нужен любой современный браузер и один из способов запуска ниже. Не открывайте `index.html` двойным щелчком: загрузка данных из API надёжнее работает через локальный сервер.
 
-1. Clone the repository:
+1. Склонируйте репозиторий:
    ```bash
    git clone https://github.com/<your-username>/<your-repo>.git
    cd <your-repo>
    ```
-2. Start a local server using **one** of these ways:
+2. Запустите локальный сервер **одним** из способов:
 
-   **Option A: VS Code Live Server**
-   - Install the "Live Server" extension.
-   - Open the project folder in VS Code, right-click `index.html` and choose "Open with Live Server".
+   **Вариант А: Live Server в VS Code**
+   - Установите расширение «Live Server».
+   - Откройте папку проекта в VS Code, нажмите правой кнопкой на `index.html` и выберите «Open with Live Server».
 
-   **Option B: Python**
+   **Вариант Б: Python**
    ```bash
    python -m http.server 8000
    ```
-   Then open <http://localhost:8000> in your browser.
+   После этого откройте <http://localhost:8000> в браузере.
 
-An internet connection is needed to load quotes from the API and fonts from Google Fonts. Without it, the game still works with the built-in quotes.
+Интернет нужен для загрузки цитат из API и шрифтов Google Fonts. Без него игра всё равно работает со встроенными цитатами.
 
-## How to play
+## Как играть
 
-1. Wait for the message "Загружено цитат" on the start screen and press **Играть**.
-2. Read the quote and choose the author (click or press `1`–`4`).
-3. Press **Далее** to go to the next question.
-4. After 10 questions, see your result and best score. Press **Играть снова** to try again.
+1. Дождитесь на стартовом экране сообщения «Загружено цитат» и нажмите **Играть**.
+2. Прочитайте цитату и выберите автора (кликом или клавишами `1`–`4`).
+3. Нажмите **Далее**, чтобы перейти к следующему вопросу.
+4. После 10 вопросов появится результат и рекорд. Кнопка **Играть снова** начинает новую игру.
 
-To read quotes without playing, press **Просмотр цитат** on the start screen and use the search field.
+Чтобы просто почитать цитаты, нажмите **Просмотр цитат** на стартовом экране и воспользуйтесь поиском.
 
-## Project structure
+## Структура проекта
 
 ```
 .
-├── index.html   # page markup: start, game, result and quote browser screens
-├── style.css    # styles, colors are CSS variables at the top of the file
-├── script.js    # API request, game logic, quote browser, localStorage
+├── index.html   # разметка: стартовый экран, игра, результат, просмотр цитат
+├── style.css    # стили, цвета заданы переменными в начале файла
+├── script.js    # запрос к API, логика игры, просмотр цитат, localStorage
 └── README.md
 ```
 
-Main functions in `script.js`:
+Основные функции в `script.js`:
 
-| Function | Purpose |
+| Функция | Назначение |
 |---|---|
-| `loadPool()` | loads quotes from the API, falls back to built-in quotes |
-| `shuffle()` | Fisher-Yates shuffle |
-| `buildQuestions()` | creates 10 questions with 3 wrong authors + the right one |
-| `startGame()`, `showQuestion()`, `answer()`, `next()`, `finish()` | game flow |
-| `openBrowse()`, `applySearch()`, `showMore()` | quote browser |
-| `getBest()`, `saveBest()` | best score in `localStorage` |
+| `loadPool()` | загружает цитаты из API, при ошибке берёт встроенные |
+| `shuffle()` | перемешивание (алгоритм Фишера — Йетса) |
+| `buildQuestions()` | собирает 10 вопросов: 3 неверных автора + верный |
+| `startGame()`, `showQuestion()`, `answer()`, `next()`, `finish()` | ход игры |
+| `openBrowse()`, `applySearch()`, `showMore()` | просмотр цитат |
+| `getBest()`, `saveBest()` | рекорд в `localStorage` |
 
-## Security note
+## Безопасность
 
-All quotes and author names are inserted into the page with `textContent`, not `innerHTML`, so data from the API cannot inject HTML or scripts.
+Все цитаты и имена авторов вставляются на страницу через `textContent`, а не `innerHTML`, поэтому данные из API не могут внедрить HTML или скрипты.
 
-## Screenshots
+## Скриншоты
 
-Add screenshots to a `screenshots/` folder and link them here:
+Положите скриншоты в папку `screenshots/` и укажите их здесь:
 
-| Start screen | Game | Result | Quote browser |
+| Старт | Игра | Результат | Просмотр цитат |
 |---|---|---|---|
 | ![start](screenshots/start.png) | ![game](screenshots/game.png) | ![result](screenshots/result.png) | ![browse](screenshots/browse.png) |
 
-## Demo
+## Демо
 
-Live version: `https://<your-username>.github.io/<your-repo>/` (GitHub Pages)
+Онлайн-версия: `https://<your-username>.github.io/<your-repo>/` (GitHub Pages)
 
-## Author
+## Автор
 
-Your Name — college IT student, API project.
+Ваше имя — студент колледжа (IT), проект по работе с API.
 
-## License
+## Лицензия
 
-Educational project.
+Учебный проект.
