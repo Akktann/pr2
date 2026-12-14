@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Угадай автора</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Угадай автора</h1></header>
+
+  <main>
+    <section id="start" class="panel">
+      <h2>Кто это сказал?</h2>
+      <p>Вам покажут цитату, а вы выберете её автора из четырёх вариантов. В игре 10 вопросов. Цитаты на английском.</p>
+      <p id="best" class="best"></p>
+      <div class="actions">
+        <button id="playBtn" type="button" disabled>Играть</button>
+        <button id="browseBtn" type="button" class="secondary" disabled>Просмотр цитат</button>
+      </div>
+      <p id="loadNote" class="note" role="status">Загружаем цитаты…</p>
+    </section>
+
+    <section id="browse" class="panel" hidden>
+      <div class="browse-head">
+        <h2>Цитаты</h2>
+        <button id="backBtn" type="button" class="secondary">← Назад</button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Поиск по цитате или автору" aria-label="Поиск по цитатам">
+      <p id="count" class="note" role="status"></p>
+      <ul id="quoteList" class="quote-list"></ul>
+      <button id="moreBtn" type="button" class="secondary" hidden>Показать ещё</button>
+    </section>
+
+    <section id="game" class="panel" hidden>
+      <div class="meta">
+        <span id="progress"></span>
+        <span id="score"></span>
+        <span id="streak"></span>
+      </div>
+      <div class="bar"><div id="barFill"></div></div>
+      <blockquote id="question" class="question"></blockquote>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <button id="nextBtn" type="button" hidden>Далее</button>
+    </section>
+
+    <section id="result" class="panel" hidden>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText" class="big"></p>
+      <p id="resultBest" class="best"></p>
+      <button id="againBtn" type="button">Играть снова</button>
+    </section>
+  </main>
+
+  <footer>Данные: <a href="https://dummyjson.com/docs/quotes">DummyJSON Quotes API</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
