@@ -60,17 +60,7 @@ GET https://dummyjson.com/quotes?limit=0
    git clone https://github.com/<your-username>/<your-repo>.git
    cd <your-repo>
    ```
-2. Запустите локальный сервер **одним** из способов:
 
-   **Вариант А: Live Server в VS Code**
-   - Установите расширение «Live Server».
-   - Откройте папку проекта в VS Code, нажмите правой кнопкой на `index.html` и выберите «Open with Live Server».
-
-   **Вариант Б: Python**
-   ```bash
-   python -m http.server 8000
-   ```
-   После этого откройте <http://localhost:8000> в браузере.
 
 Интернет нужен для загрузки цитат из API и шрифтов Google Fonts. Без него игра всё равно работает со встроенными цитатами.
 
@@ -108,22 +98,6 @@ GET https://dummyjson.com/quotes?limit=0
 
 Все цитаты и имена авторов вставляются на страницу через `textContent`, а не `innerHTML`, поэтому данные из API не могут внедрить HTML или скрипты.
 
-## Скриншоты
 
-Положите скриншоты в папку `screenshots/` и укажите их здесь:
 
-| Старт | Игра | Результат | Просмотр цитат |
-|---|---|---|---|
-| ![start](screenshots/start.png) | ![game](screenshots/game.png) | ![result](screenshots/result.png) | ![browse](screenshots/browse.png) |
 
-## Демо
-
-Онлайн-версия: `https://<your-username>.github.io/<your-repo>/` (GitHub Pages)
-
-## Автор
-
-Ваше имя — студент колледжа (IT), проект по работе с API.
-
-## Лицензия
-
-Учебный проект.
