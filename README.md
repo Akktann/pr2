@@ -44,6 +44,7 @@ GET https://dummyjson.com/quotes?limit=0
 
 ## Технологии
 
+-Figma: https://www.figma.com/design/N8pUl4F3NXiDcAU0DV5kQk
 - HTML5
 - CSS3 (переменные, flexbox, grid, media queries)
 - JavaScript (ES6+, `fetch`, `async/await`, `localStorage`)
